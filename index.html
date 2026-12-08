@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPIRIT Adaptation Playbook</title>
+<meta name="claude:search" content="An interactive playbook for adapting the SPIRIT spiritually integrated group psychotherapy to a new country with the ADAPT guidance. Users pick a capacity tier, follow a route of four ADAPT steps with options and guiding questions, check which components to keep, log each change in a minimum record they can copy as a table, and tick the signals that would reopen evaluation. Styled like a transit line map in deep green and lime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a practical field guide for adaptation teams, calm and exact
+   IDEA a transit line map: the ADAPT steps are stations on one route, the common phase is the terminus
+   PICTURE a bold route line with four stations and a token for the chosen step; tier changes what each station carries
+   COLOUR deep green #00463c first band, white, signal lime #e6f5c8, coral #ff6f59 for re-evaluation signals
+   TYPE Inter Tight 700 for titles, Inter for text
+   LAYOUT laptop: title and tier switch over a full-width route, step detail below in two columns; phone: title, route (vertical), controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#0f1f1b,#e8efe9);--mut:light-dark(#4a5c57,#a9bbb4);--line:light-dark(#d7e2dd,#24332e);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--panel:light-dark(#f3f8f1,#15201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.2vw,34px);text-wrap:balance}
+h3{font-size:19px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:#fff}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.hero h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+.hero p{margin:12px 0 0;max-width:62ch;color:#d9ebe4}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tiers button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8fb8ab;background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.tiers button[aria-pressed=true]{background:var(--lime);color:var(--green);border-color:var(--lime)}
+.tiercap{color:#d9ebe4;font-size:14px;margin-top:8px;text-align:right}
+.route{position:relative;height:250px;margin-top:28px}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.route .lbl{position:absolute;transform:translateX(-50%);width:min(19%,200px);text-align:center;color:#fff;cursor:pointer;background:none;border:0;padding:6px;border-radius:8px}
+.route .lbl b{display:block;font-family:"Inter Tight";font-size:17px}
+.route .lbl span{font-size:13px;color:#cfe3da}
+.route .lbl[aria-current=true] b{color:var(--lime)}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}.tiers,.tiercap{justify-content:flex-start;text-align:left}.route{height:auto}.route svg{display:none}.route .lbl{position:static;transform:none;width:100%;text-align:left;display:block;border-left:4px solid var(--lime);margin:0 0 8px;padding:8px 12px;border-radius:0}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Adapting SPIRIT for a new country, one step at a time</h1>
+    <p>A working guide for national teams, drawn from the Dutch, Brazilian, Spanish and Flemish pathways and the ADAPT guidance. Choose what your team can afford, follow the route, and keep a record of every change.</p>
+   </div>
+   <div>
+    <div class="tiers" role="group" aria-label="Team capacity">
+     <button id="t-minimal" data-t="minimal">Minimal</button>
+     <button id="t-standard" data-t="standard">Standard</button>
+     <button id="t-extended" data-t="extended">Extended</button>
+    </div>
+    <div class="tiercap" id="tiercap"></div>
+   </div>
+  </div>
+  <div class="route" id="route"><svg id="routesvg" aria-hidden="true"></svg></div>
+ </div>
+</header>
+
+<style>
+.step{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px}
+.step h2{margin-bottom:10px}
+.do{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.do li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.do input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green)}
+.do li.done{opacity:.62}
+.q{border-left:4px solid var(--green);padding:10px 16px;margin:18px 0 0;background:var(--panel)}
+.q b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.ex h3{margin-bottom:10px}
+.ex dl{margin:0;display:grid;gap:10px}
+.ex dt{font-weight:600}
+.ex dd{margin:2px 0 0;color:var(--mut)}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+@media(max-width:760px){.step{grid-template-columns:1fr}}
+</style>
+<section class="band" id="steps">
+ <div class="wrap step">
+  <div>
+   <h2 id="s-title"></h2>
+   <p id="s-sub" style="margin:0;color:var(--mut)"></p>
+   <ul class="do" id="s-do"></ul>
+   <div class="prog" aria-hidden="true"><i id="s-prog"></i></div>
+   <p class="note" id="s-count"></p>
+   <div class="q"><b>Question that guides the choice</b><span id="s-q"></span></div>
+  </div>
+  <aside class="ex">
+   <h3>How the four pathways did it</h3>
+   <dl id="s-ex"></dl>
+  </aside>
+ </div>
+</section>
+
+<style>
+.keep{background:var(--panel);border-block:1px solid var(--line)}
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.comp{display:grid;gap:8px}
+.comp details{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px}
+.comp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600}
+.comp summary::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+.comp .form summary::before{background:var(--coral)}
+.comp p{margin:0 0 12px;color:var(--mut)}
+@media(max-width:760px){.kg{grid-template-columns:1fr}}
+</style>
+<section class="band keep" id="keep">
+ <div class="wrap">
+  <h2>Keep the functions, adapt the forms</h2>
+  <p style="max-width:70ch;margin:10px 0 0">Write down what each component is for before you change a word of it. In both completed adaptations, nearly every change concerned material tied to worldview; none touched the group's structure.</p>
+  <div class="kg">
+   <div><h3 style="margin-bottom:10px">Functions to keep</h3><div class="comp" id="fun"></div></div>
+   <div><h3 style="margin-bottom:10px">Forms you may adapt locally</h3><div class="comp form" id="form"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;margin-top:20px}
+form.rec{display:grid;gap:12px}
+.rec label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.rec input,.rec select,.rec textarea{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%}
+.rec textarea{min-height:64px;resize:vertical}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--green);background:var(--green);color:#fff;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.entries{display:grid;gap:10px;align-content:start}
+.entry{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.entry h4{margin:0 0 4px;font-size:16px}
+.entry p{margin:0;font-size:14px;color:var(--mut)}
+.entry .x{float:right;border:0;background:none;color:var(--mut);cursor:pointer;min-height:32px;font-size:14px}
+.status{font-size:14px;color:var(--green);min-height:22px}
+@media(max-width:760px){.log{grid-template-columns:1fr}}
+</style>
+<section class="band" id="record">
+ <div class="wrap">
+  <h2>Record every change</h2>
+  <p style="max-width:70ch;margin:10px 0 0">The minimum record for each change to a national version (Supplementary Table S8). It is what lets four versions be compared later. Entries stay in this browser only; copy them into your team's log.</p>
+  <div class="log">
+   <form class="rec" id="rec">
+    <label for="f-comp">Component and its function<input id="f-comp" required placeholder="e.g. Two-part session, Part I: relates spirituality to symptoms"></label>
+    <label for="f-change">Proposed change<textarea id="f-change" required></textarea></label>
+    <label for="f-who">Who proposed it (role, not name)<input id="f-who"></label>
+    <label for="f-why">Evidence or reason<textarea id="f-why"></textarea></label>
+    <label for="f-read">Who read the revised material before it was fixed<input id="f-read"></label>
+    <label for="f-dec">Decision and decision rule<input id="f-dec"></label>
+    <label for="f-plan">Planned or reactive<select id="f-plan"><option>Planned</option><option>Reactive (during delivery)</option></select></label>
+    <label for="f-date">Date and version<input id="f-date"></label>
+    <label for="f-site">Site(s) affected<input id="f-site"></label>
+    <div class="btns"><button class="btn" type="submit">Add to log</button><button class="btn alt" type="reset">Clear form</button></div>
+   </form>
+   <div>
+    <div class="btns" style="margin-bottom:10px"><button class="btn" id="copy" type="button">Copy log as table</button><button class="btn alt" id="undo" type="button">Undo last delete</button></div>
+    <div class="status" id="status" role="status"></div>
+    <div class="entries" id="entries"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.sig{background:#2a0f0a;color:#fff}
+:root{--sigbg:light-dark(#fff1ee,#2a1410)}
+.sig{background:var(--sigbg);color:var(--ink);border-top:6px solid var(--coral)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:18px}
+.sg label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:14px;border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);border-radius:10px;background:var(--bg);cursor:pointer}
+.sg input{width:22px;height:22px;accent-color:var(--coral)}
+.verdict{margin-top:16px;font-weight:600;font-size:18px}
+</style>
+<section class="band sig" id="signals">
+ <div class="wrap">
+  <h2>When to reopen evaluation</h2>
+  <p style="max-width:70ch;margin:10px 0 0">Moving to Step 4 on evidence of feasibility is proportionate only while monitoring is in place. Tick any signal you observe.</p>
+  <div class="sg" id="sg"></div>
+  <p class="verdict" id="verdict"></p>
+ </div>
+</section>
+
+<style>
+.recs{counter-reset:r;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:14px}
+.recs li{border-top:3px solid var(--green);padding-top:10px}
+.recs li p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line)}
+</style>
+<section class="band" id="recs">
+ <div class="wrap">
+  <h2>Six provisional recommendations</h2>
+  <ol class="recs" id="reclist"></ol>
+ </div>
+</section>
+<footer class="band">
+ <div class="wrap note">
+  <p style="margin:0">Source: "One group, many worldviews: adapting a spiritually integrated group psychotherapy across four countries with the ADAPT guidance" (manuscript in preparation), Table 2 and Supplementary Tables S1, S4 and S8; ADAPT guidance (Moore et al., 2021). The minimal tier is a proposal and has not been tested. Recommendations will be revised after the Spanish and Flemish formative cycles and the common international phase.</p>
+ </div>
+</footer>
+
+<script>
+{
+const STEPS=[
+ {n:"1",name:"Rationale and fit",sub:"Assess the rationale for SPIRIT and its fit with your services",
+  q:"How far do your target services and patients differ from the original setting?",
+  core:["Describe local need and the religious, spiritual and secular profile of the intended patients","Define the target services and population","List differences that could affect delivery: language, worldviews, organisation of acute care, access to spiritual care","Write down each component's function before anything is changed"],
+  tier:{minimal:["Focused review, including any existing version in a close language","Four to six interviews with patients, clinicians and spiritual care staff","A documented decision to proceed, explore further or reconsider"],
+   standard:["Census and survey evidence on religiosity and unmet need","Test groups with a literal translation to see what surfaces"],
+   extended:["Scoping review of the evidence","Mapping of participating services","Agreement with the developers on what may be altered locally"]},
+  ex:[["Netherlands","National guideline; test groups with a literal translation in three institutions"],["Brazil","Census and survey evidence of religiosity and unmet need"],["Spain","Scoping review, service mapping and a written function for each component"],["Flanders","Focused review, four to six interviews and a decision to proceed"]]},
+ {n:"2",name:"Plan and adapt",sub:"Translate, review and decide on each change",
+  q:"Does a version exist in a close language? Which outlooks are present among your patients, and who can speak for them?",
+  core:["Translate the materials, flagging terms that carry worldview meaning","Have a lived-experience reader, a spiritual care professional and a non-religious reader review the draft","Decide how sacred texts are presented: separate versions, a shared page, or a shared core with options","Adapt the training materials and measures, not only the clinical protocol","Record every change with its function (see the record below)"],
+  tier:{minimal:["AI-assisted draft checked against a close-language version and the English source","Small panel deciding by unanimity, so major objections cannot be outvoted"],
+   standard:["AI-assisted draft with two independent clinical reviews, or a professional translation","Panel of religious leaders, with researchers checking each proposal against SPIRIT's foundations"],
+   extended:["Two forward translations and a blind back-translation","Multi-stakeholder Delphi panel with decision rules fixed in advance"]},
+  ex:[["Netherlands","Professional translation; patient, interfaith and expert working groups"],["Brazil","AI-assisted draft, two psychiatric reviews; seven religious leaders"],["Spain","Two forward translations, back-translation; Delphi panel"],["Flanders","DeepL draft checked against the Dutch version; small panel"]]},
+ {n:"3",name:"Pilot and evaluate",sub:"Test comprehension, acceptability and feasibility",
+  q:"How much uncertainty remains after Step 2?",
+  core:["Use the adapted materials with intended patients and facilitators","Record which materials each participant used","Give distress during testing a defined route to support","Revise, and decide whether further evaluation is needed"],
+  tier:{minimal:["One formative cycle (proposed, not yet tested)"],standard:["Two formative cycles with patients and clinicians, with private feedback"],extended:["Repeated test groups, then a qualitative study"]},
+  ex:[["Netherlands","Retested in 2023; two evaluation studies in four institutions"],["Brazil","Pilot with patients and clinicians planned"],["Spain","Two formative cycles planned"],["Flanders","Two formative cycles planned"]]},
+ {n:"4",name:"Implement and maintain",sub:"Deliver at scale with monitoring",
+  q:"What evidence supports delivery at scale, what remains uncertain, and what monitoring would show that re-evaluation is needed?",
+  core:["Train facilitators with the common video and competency examination","Secure a service commitment to continued delivery","Monitor hope, anxiety, sadness and spiritual distress before and after each session","Keep logging local changes, planned or reactive"],
+  tier:{minimal:["Join the common international phase and its shared data collection"],standard:["Join the common phase; plan supervision locally"],extended:["Join the common phase; add structured aftercare and wider team training"]},
+  ex:[["Netherlands","Routine care in three of four institutions"],["Brazil","Multicentre implementation planned"],["Spain and Flanders","Common international phase"]]}
+];
+const TIERCAP={minimal:"A small team, one site, little research time. Proposed, not yet tested.",standard:"A clinical team with some review capacity, as in Brazil.",extended:"A multi-role team across several services, as in Spain."};
+const FUN=[["Group format for mixed, acute groups","Workable with acute, heterogeneous, mixed-diagnosis groups. Retain; adapt delivery details to local units and staffing."],["Non-proselytising disclaimer","Protects pluralism; conversion is never a treatment goal. Read at the start of every session."],["Two-part session","Part I relates spirituality to symptoms and treatment; Part II applies one or two handouts. Local wording must still allow a patient to say that spirituality plays no role."],["CBT-informed psychoeducation","Links beliefs, practices and emotional experience without a full disorder-specific protocol. Retain as the core therapeutic mechanism."],["Choice of one or two handouts","Lets clinicians respond to the make-up of each group. Retain, as a national core with a site-configurable annex."],["Content of handouts 1 to 3","Beliefs and reframes; coping in treatment; spiritual struggles. Fixed except for translation in the common phase."]];
+const FORM=[["Wording of the central question","Both completed versions reworded it. Test how patients understand the new wording."],["Sacred texts and their arrangement","Separate worldview versions (Netherlands) or several traditions on one page (Brazil). Select texts with leaders of each tradition."],["Practices","Prayer opened to meditation; suggested prayers and music for patients who struggle to find words."],["Amount of material","Material grew in both countries. Watch session length in acute care."],["Support beyond the group","Where chaplaincy is unavailable, contact a leader of the patient's community, only at the patient's request."]];
+const SIG=["A national version changed a structural component","Lower acceptability than in the original evaluations","Less within-session improvement than in the original evaluations","More distress or unwanted experiences","Extension to settings far from those studied, such as low-income countries or adolescent services","Services or funders require clinical outcomes to sustain delivery"];
+const RECS=[["Have people who can speak for the outlooks among your patients read the materials before the test version is fixed","At a minimum a lived-experience reader, a spiritual care professional and a non-religious reader."],["Write down each component's function before changing its wording","Neither completed report linked each change to the function it was meant to preserve."],["Select sacred texts with leaders of each tradition","And agree how materials containing them are handled and disposed of."],["Adapt training materials and measures, not only the clinical protocol","Neither report describes adapting the training video or examination."],["Give facilitators safety guidance","Psychosis with religious content, scrupulosity, eating disorders, spiritual struggles, religious trauma and involuntary admission. Offer outside spiritual support only at the patient's request."],["Record single-site changes, the materials each participant used and any distress","One clinic removed non-Christian texts in a single, barely recorded decision."]];
+const EXAMPLE={comp:"Two-part session, Part I: relates spirituality to symptoms and treatment",change:"\"How is your spirituality relevant to your mental health?\" to \"How is your spirituality, religiosity, or faith important to your health?\"",who:"Religious leaders in a focus group",why:"\"Spirituality\" could suggest Spiritism; \"mental health\" suggested severe illness; \"relevant\" hard to understand",read:"Seven religious leaders; two psychiatrists; no patients yet",dec:"Accepted; checked against SPIRIT's foundations",plan:"Planned",date:"Not reported",site:"Brazilian version",sample:true};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("spiritpb:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("spiritpb:"+k,JSON.stringify(v))}catch(e){}}};
+let tier=store.get("tier","standard"),cur=store.get("step",0),ticks=store.get("ticks",{}),log=store.get("log",[EXAMPLE]),sig=store.get("sig",[]),lastDel=null;
+const svg=$("routesvg"),route=$("route");
+const labels=STEPS.map((s,i)=>{const b=document.createElement("button");b.className="lbl";b.id="st-"+i;b.innerHTML="<b>"+s.n+". "+esc(s.name)+"</b><span></span>";b.onclick=()=>{cur=i;store.set("step",cur);render();$("steps").scrollIntoView({behavior:"smooth"})};route.appendChild(b);return b});
+const term=document.createElement("div");term.className="lbl";term.style.cursor="default";term.innerHTML="<b>Common phase</b><span>All four sites</span>";route.appendChild(term);
+function drawRoute(){
+ const W=route.clientWidth,H=route.clientHeight;if(!W||getComputedStyle(svg).display==="none")return;
+ const y=H*0.36,xs=[0.1,0.31,0.52,0.73,0.92].map(f=>f*W);
+ let s=`<line x1="${xs[0]-30}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="#e6f5c8" stroke-width="12" stroke-linecap="round"/>`;
+ s+=`<line x1="${xs[3]}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="#00463c" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+ xs.forEach((x,i)=>{const on=i===cur,last=i===4;s+=`<circle cx="${x}" cy="${y}" r="${on?22:15}" fill="${last?'#ff6f59':'#00463c'}" stroke="#e6f5c8" stroke-width="6"/>`;if(!last)s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="${on?17:14}" fill="#fff">${i+1}</text>`});
+ const tx=xs[cur];s+=`<path d="M${tx-10} ${y-44} h20 l-10 14z" fill="#ff6f59"/>`;
+ svg.innerHTML=s;
+ [...labels,term].forEach((l,i)=>{l.style.left=xs[i]+"px";l.style.top=(y+30)+"px"});
+}
+const ro=new ResizeObserver(drawRoute);ro.observe(route);
+function render(){
+ document.querySelectorAll(".tiers button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tier));
+ $("tiercap").textContent=TIERCAP[tier];
+ STEPS.forEach((s,i)=>{labels[i].setAttribute("aria-current",i===cur);labels[i].querySelector("span").textContent=s.tier[tier].length+" "+tier+" option"+(s.tier[tier].length>1?"s":"")});
+ const s=STEPS[cur];
+ $("s-title").textContent="Step "+s.n+": "+s.name;$("s-sub").textContent=s.sub+" · "+tier[0].toUpperCase()+tier.slice(1)+" tier";
+ const items=[...s.core.map(t=>["core",t]),...s.tier[tier].map(t=>[tier,t])];
+ $("s-do").innerHTML=items.map(([k,t],j)=>{const id="c"+cur+"-"+k+"-"+j,on=!!ticks[id];return`<li class="${on?'done':''}"><input type="checkbox" id="${id}" ${on?"checked":""}><label for="${id}">${esc(t)}${k!=="core"?' <span class="note">('+k+')</span>':''}</label></li>`}).join("");
+ const done=items.filter(([k],j)=>ticks["c"+cur+"-"+k+"-"+j]).length;
+ $("s-prog").style.width=(100*done/items.length)+"%";$("s-count").textContent=done+" of "+items.length+" done for this step";
+ $("s-q").textContent=" "+s.q;
+ $("s-ex").innerHTML=s.ex.map(([c,t])=>`<div><dt>${esc(c)}</dt><dd>${esc(t)}</dd></div>`).join("");
+ drawRoute();
+}
+$("s-do").addEventListener("change",e=>{if(e.target.type==="checkbox"){ticks[e.target.id]=e.target.checked;store.set("ticks",ticks);render()}});
+document.querySelectorAll(".tiers button").forEach(b=>b.onclick=()=>{tier=b.dataset.t;store.set("tier",tier);render()});
+const det=(arr)=>arr.map(([h,p])=>`<details><summary>${esc(h)}</summary><p>${esc(p)}</p></details>`).join("");
+$("fun").innerHTML=det(FUN);$("form").innerHTML=det(FORM);
+const F=["comp","change","who","why","read","dec","plan","date","site"],FL=["Component and function","Proposed change","Who proposed it","Evidence or reason","Who read it","Decision and rule","Planned or reactive","Date and version","Site(s)"];
+function renderLog(){
+ $("entries").innerHTML=log.length?log.map((r,i)=>`<div class="entry"><button class="x" data-i="${i}" type="button">Delete</button><h4>${esc(r.comp)}</h4><p>${esc(r.change)}</p><p>${esc(r.who||"Proposer not recorded")} · ${esc(r.plan)} · ${esc(r.site||"site not recorded")}${r.sample?" · worked example from the Brazilian report":""}</p></div>`).join(""):'<p class="note">No changes logged yet.</p>';
+ store.set("log",log);
+}
+$("entries").addEventListener("click",e=>{const i=e.target.dataset.i;if(i!==undefined){lastDel=[+i,log[i]];log.splice(+i,1);renderLog();$("status").textContent="Entry deleted."}});
+$("undo").onclick=()=>{if(lastDel){log.splice(lastDel[0],0,lastDel[1]);lastDel=null;renderLog();$("status").textContent="Entry restored."}};
+$("rec").addEventListener("submit",e=>{e.preventDefault();const r={};F.forEach(k=>r[k]=$("f-"+k).value.trim());log.push(r);renderLog();e.target.reset();$("status").textContent="Change added to the log."});
+$("copy").onclick=async()=>{const rows=[FL.join("\t"),...log.map(r=>F.map(k=>(r[k]||"").replace(/\s+/g," ")).join("\t"))].join("\n");try{await navigator.clipboard.writeText(rows);$("status").textContent="Copied "+log.length+" entries. Paste into a spreadsheet."}catch(err){$("status").textContent="Copy was blocked by the browser; select the entries and copy them by hand."}};
+$("sg").innerHTML=SIG.map((t,i)=>`<label for="sg${i}"><input type="checkbox" id="sg${i}" ${sig.includes(i)?"checked":""}><span>${esc(t)}</span></label>`).join("");
+function verdict(){const n=sig.length;$("verdict").textContent=n?n+" signal"+(n>1?"s":"")+" ticked: plan a re-evaluation of effectiveness before further scale-up.":"No signals ticked: continue implementation with monitoring.";$("verdict").style.color=n?"var(--coral)":"var(--ink)"}
+$("sg").addEventListener("change",e=>{const i=+e.target.id.slice(2);sig=e.target.checked?[...sig,i]:sig.filter(x=>x!==i);store.set("sig",sig);verdict()});
+$("reclist").innerHTML=RECS.map(([h,p],i)=>`<li><h3>${i+1}. ${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
+render();renderLog();verdict();
+}
+</script>
+</body>
+</html>
