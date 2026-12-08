@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this playbook, please cite it as below."
+title: "SPIRIT Adaptation Playbook"
+version: "1.0.0"
+date-released: "2026-12-08"
+license: CC-BY-4.0
+authors:
+  - family-names: "Casucci"
+    given-names: "Maria Giulia"
+  - name: "SPIRIT international adaptation team"
