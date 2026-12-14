@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPIRIT Adaptation Playbook</title>
-<meta name="claude:search" content="An interactive playbook for adapting the SPIRIT spiritually integrated group psychotherapy to a new country with the ADAPT guidance. Users pick a capacity tier, follow a route of four ADAPT steps with options and guiding questions, check which components to keep, log each change in a minimum record they can copy as a table, and tick the signals that would reopen evaluation. Styled like a transit line map in deep green and lime.">
+<meta name="claude:search" content="An interactive playbook for adapting the SPIRIT spiritually integrated group psychotherapy to a new country with the ADAPT guidance. Users pick a capacity tier (Light, Standard or Extended, each anchored to a recognised methodological scale), follow a route of four ADAPT steps with options and guiding questions, check which components to keep, log each change in a minimum record they can copy as a table, and tick the signals that would reopen evaluation. Styled like a transit line map in deep green and lime.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,7 @@ button,input,select,textarea{font:inherit;font-size:16px}
    </div>
    <div>
     <div class="tiers" role="group" aria-label="Team capacity">
-     <button id="t-minimal" data-t="minimal">Minimal</button>
+     <button id="t-light" data-t="light">Light</button>
      <button id="t-standard" data-t="standard">Standard</button>
      <button id="t-extended" data-t="extended">Extended</button>
     </div>
@@ -78,6 +78,8 @@ button,input,select,textarea{font:inherit;font-size:16px}
 .do li.done{opacity:.62}
 .q{border-left:4px solid var(--green);padding:10px 16px;margin:18px 0 0;background:var(--panel)}
 .q b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.q.low{border-left-color:var(--coral)}
+.q.low ul{margin:6px 0 4px;padding-left:18px}
 .ex h3{margin-bottom:10px}
 .ex dl{margin:0;display:grid;gap:10px}
 .ex dt{font-weight:600}
@@ -95,6 +97,7 @@ button,input,select,textarea{font:inherit;font-size:16px}
    <div class="prog" aria-hidden="true"><i id="s-prog"></i></div>
    <p class="note" id="s-count"></p>
    <div class="q"><b>Question that guides the choice</b><span id="s-q"></span></div>
+   <div class="q low"><b>Low-resource layer: if literacy, specialist staff or connectivity are limited</b><ul id="s-low"></ul><span class="note">Drawn from published adaptations; not yet tested with SPIRIT.</span></div>
   </div>
   <aside class="ex">
    <h3>How the four pathways did it</h3>
@@ -117,7 +120,7 @@ button,input,select,textarea{font:inherit;font-size:16px}
 <section class="band keep" id="keep">
  <div class="wrap">
   <h2>Keep the functions, adapt the forms</h2>
-  <p style="max-width:70ch;margin:10px 0 0">Write down what each component is for before you change a word of it. In both completed adaptations, nearly every change concerned material tied to worldview; none touched the group's structure.</p>
+  <p style="max-width:70ch;margin:10px 0 0">Write down what each component is for before you change a word of it. In both completed adaptations, nearly every documented change concerned material tied to worldview. Both teams reworded the opening question, and the Dutch version grew from seven to ten handouts; neither reported a change to the group format, the disclaimer or the two-part structure of the session.</p>
   <div class="kg">
    <div><h3 style="margin-bottom:10px">Functions to keep</h3><div class="comp" id="fun"></div></div>
    <div><h3 style="margin-bottom:10px">Forms you may adapt locally</h3><div class="comp form" id="form"></div></div>
@@ -145,7 +148,7 @@ form.rec{display:grid;gap:12px}
 <section class="band" id="record">
  <div class="wrap">
   <h2>Record every change</h2>
-  <p style="max-width:70ch;margin:10px 0 0">The minimum record for each change to a national version (Supplementary Table S8). It is what lets four versions be compared later. Entries stay in this browser only; copy them into your team's log.</p>
+  <p style="max-width:70ch;margin:10px 0 0">The minimum record for each change to a national version, informed by FRAME (Wiltsey Stirman et al., 2019). It is what lets four versions be compared later. Entries stay in this browser only; copy them into your team's log.</p>
   <div class="log">
    <form class="rec" id="rec">
     <label for="f-comp">Component and its function<input id="f-comp" required placeholder="e.g. Two-part session, Part I: relates spirituality to symptoms"></label>
@@ -169,7 +172,6 @@ form.rec{display:grid;gap:12px}
 </section>
 
 <style>
-.sig{background:#2a0f0a;color:#fff}
 :root{--sigbg:light-dark(#fff1ee,#2a1410)}
 .sig{background:var(--sigbg);color:var(--ink);border-top:6px solid var(--coral)}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:18px}
@@ -194,13 +196,60 @@ footer{border-top:1px solid var(--line)}
 </style>
 <section class="band" id="recs">
  <div class="wrap">
-  <h2>Six provisional recommendations</h2>
+  <h2>Three floors for every tier</h2>
+  <ol class="recs" id="floorlist"></ol>
+  <h2 style="margin-top:36px">Further provisional recommendations</h2>
   <ol class="recs" id="reclist"></ol>
+ </div>
+</section>
+<style>
+.anch table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+.anch th,.anch td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.anch th{font-family:"Inter Tight";font-size:15px}
+.anch .scroll{overflow-x:auto}
+.refs{font-size:13px;color:var(--mut);padding-left:18px}
+.refs li{margin-bottom:6px}
+</style>
+<section class="band anch" id="anchors">
+ <div class="wrap">
+  <h2>How the tiers are defined</h2>
+  <p style="max-width:70ch;margin:10px 0 0">No established taxonomy grades adaptation by team capacity, so each dimension of the tiers is anchored to a recognised graded scale. A country may take a method from another tier at a given step. More capacity lets a team look beyond surface structure to deep structure, but how deep the changes go depends on need.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Dimension</th><th>Light</th><th>Standard</th><th>Extended</th><th>Anchor</th></tr></thead>
+   <tbody>
+    <tr><td>People, time and sites</td><td>One researcher with a small share of time; one site</td><td>Dedicated team of two to four; two or three sites</td><td>Multi-role team with substantial posts; three or more sites</td><td>Scaccia et al., 2015; Damschroder et al., 2022</td></tr>
+    <tr><td>Stakeholder involvement</td><td>Consult</td><td>Involve</td><td>Collaborate</td><td>IAP2 spectrum (International Association for Public Participation, 2018)</td></tr>
+    <tr><td>Review panel</td><td>Five or six, mostly within the institution</td><td>Six to eight, including people outside the institution</td><td>Eight to ten, with lived experience and several traditions; formal Delphi</td><td>Lynn, 1986; Jünger et al., 2017; Gattrell et al., 2024</td></tr>
+    <tr><td>Translation</td><td>Adapt a version in a close language, with bilingual review</td><td>Forward translation with independent clinical review</td><td>Two forward translations, reconciliation and back-translation</td><td>Beaton et al., 2000; Wild et al., 2005, 2009</td></tr>
+    <tr><td>Formative testing</td><td>Two short cycles of four to six participants</td><td>Pilot with patients and clinicians</td><td>Cycles across sites, then qualitative evaluation</td><td>Nielsen and Landauer, 1993; Moore et al., 2021</td></tr>
+    <tr><td>Depth a team can explore</td><td>Surface structure: words, examples, images</td><td>Surface and selected deep-structure elements</td><td>Deep structure: values and beliefs the intervention engages</td><td>Resnicow et al., 1999</td></tr>
+   </tbody>
+  </table></div>
+  <h3 style="margin-top:28px">References</h3>
+  <ol class="refs">
+   <li>Beaton DE, Bombardier C, Guillemin F and Ferraz MB (2000) Guidelines for the process of cross-cultural adaptation of self-report measures. <i>Spine</i> 25, 3186–3191. https://doi.org/10.1097/00007632-200012150-00014</li>
+   <li>Bolton P, Lee C, Haroz EE, Murray L, Dorsey S, Robinson C, Ugueto AM and Bass J (2014) A transdiagnostic community-based mental health treatment for comorbid disorders: Development and outcomes of a randomized controlled trial among Burmese refugees in Thailand. <i>PLoS Medicine</i> 11, e1001757. https://doi.org/10.1371/journal.pmed.1001757</li>
+   <li>Chibanda D, Weiss HA, Verhey R, Simms V, Munjoma R, Rusakaniko S, Chingono A, Munetsi E, Bere T, Manda E, Abas M and Araya R (2016) Effect of a primary care–based psychological intervention on symptoms of common mental disorders in Zimbabwe: A randomized clinical trial. <i>JAMA</i> 316, 2618–2626. https://doi.org/10.1001/jama.2016.19102</li>
+   <li>Damschroder LJ, Reardon CM, Widerquist MAO and Lowery J (2022) The updated Consolidated Framework for Implementation Research based on user feedback. <i>Implementation Science</i> 17, 75. https://doi.org/10.1186/s13012-022-01245-0</li>
+   <li>Gattrell WT, Logullo P, van Zuuren EJ, Price A, Hughes EL, Blazey P, Winchester CC, Tovey D, Goldman K, Hungin AP and Harrison N (2024) ACCORD (ACcurate COnsensus Reporting Document): A reporting guideline for consensus methods in biomedicine developed via a modified Delphi. <i>PLoS Medicine</i> 21, e1004326. https://doi.org/10.1371/journal.pmed.1004326</li>
+   <li>Heim E and Kohrt BA (2019) Cultural adaptation of scalable psychological interventions: A new conceptual framework. <i>Clinical Psychology in Europe</i> 1, e37679. https://doi.org/10.32872/cpe.v1i4.37679</li>
+   <li>International Association for Public Participation (2018) <i>IAP2 Spectrum of Public Participation</i>. Denver, CO: IAP2 International Federation.</li>
+   <li>Jünger S, Payne SA, Brine J, Radbruch L and Brearley SG (2017) Guidance on Conducting and REporting DElphi Studies (CREDES) in palliative care: Recommendations based on a methodological systematic review. <i>Palliative Medicine</i> 31, 684–706. https://doi.org/10.1177/0269216317690685</li>
+   <li>Lynn MR (1986) Determination and quantification of content validity. <i>Nursing Research</i> 35, 382–385. https://doi.org/10.1097/00006199-198611000-00017</li>
+   <li>Moore G, Campbell M, Copeland L, Craig P, Movsisyan A, Hoddinott P, Littlecott H, O'Cathain A, Pfadenhauer L, Rehfuess E, Segrott J, Hawe P, Kee F, Couturiaux D, Hallingberg B and Evans R (2021) Adapting interventions to new contexts: The ADAPT guidance. <i>BMJ</i> 374, n1679. https://doi.org/10.1136/bmj.n1679</li>
+   <li>Nielsen J and Landauer TK (1993) A mathematical model of the finding of usability problems. In <i>Proceedings of the INTERACT '93 and CHI '93 Conference on Human Factors in Computing Systems</i>. New York: ACM, pp. 206–213. https://doi.org/10.1145/169059.169166</li>
+   <li>Resnicow K, Baranowski T, Ahluwalia JS and Braithwaite RL (1999) Cultural sensitivity in public health: Defined and demystified. <i>Ethnicity &amp; Disease</i> 9, 10–21.</li>
+   <li>Sangraula M, Kohrt BA, Ghimire R, Shrestha P, Luitel NP, van't Hof E, Dawson K and Jordans MJD (2021) Development of the mental health cultural adaptation and contextualization for implementation (mhCACI) procedure: A systematic framework to prepare evidence-based psychological interventions for scaling. <i>Global Mental Health</i> 8, e6. https://doi.org/10.1017/gmh.2021.5</li>
+   <li>Scaccia JP, Cook BS, Lamont A, Wandersman A, Castellow J, Katz J and Beidas RS (2015) A practical implementation science heuristic for organizational readiness: R = MC². <i>Journal of Community Psychology</i> 43, 484–501. https://doi.org/10.1002/jcop.21698</li>
+   <li>Wild D, Grove A, Martin M, Eremenco S, McElroy S, Verjee-Lorenz A and Erikson P (2005) Principles of good practice for the translation and cultural adaptation process for patient-reported outcomes (PRO) measures. <i>Value in Health</i> 8, 94–104. https://doi.org/10.1111/j.1524-4733.2005.04054.x</li>
+   <li>Wild D, Eremenco S, Mear I, Martin M, Houchin C, Gawlicki M, Hareendran A, Wiklund I, Chong LY, von Maltzahn R, Cohen L and Molsen E (2009) Multinational trials: Recommendations on the translations required, approaches to using the same language in different countries, and the approaches to support pooling the data. <i>Value in Health</i> 12, 430–440. https://doi.org/10.1111/j.1524-4733.2008.00471.x</li>
+   <li>Wiltsey Stirman S, Baumann AA and Miller CJ (2019) The FRAME: An expanded framework for reporting adaptations and modifications to evidence-based interventions. <i>Implementation Science</i> 14, 58. https://doi.org/10.1186/s13012-019-0898-y</li>
+  </ol>
  </div>
 </section>
 <footer class="band">
  <div class="wrap note">
-  <p style="margin:0">Source: "One group, many worldviews: adapting a spiritually integrated group psychotherapy across four countries with the ADAPT guidance" (manuscript in preparation), Table 2 and Supplementary Tables S1, S4 and S8; ADAPT guidance (Moore et al., 2021). The minimal tier is a proposal and has not been tested. Recommendations are provisional.</p>
+  <p style="margin:0">Version 1.1, December 2026. Source: "One group, many worldviews: adapting a spiritually integrated group psychotherapy across four countries with the ADAPT guidance" (manuscript submitted to Cambridge Prisms: Global Mental Health), Figures 1 and 2, Section 2.6 and Supplementary Tables S2 and S3; ADAPT guidance (Moore et al., 2021). The tiers describe four cases and do not test what capacity predicts; the low-resource layer has not yet been tested with SPIRIT. Recommendations are provisional.</p>
  </div>
 </footer>
 
@@ -210,38 +259,45 @@ const STEPS=[
  {n:"1",name:"Rationale and fit",sub:"Assess the rationale for SPIRIT and its fit with your services",
   q:"How far do your target services and patients differ from the original setting?",
   core:["Describe local need and the religious, spiritual and secular profile of the intended patients","Define the target services and population","List differences that could affect delivery: language, worldviews, organisation of acute care, access to spiritual care","Write down each component's function before anything is changed"],
-  tier:{minimal:["Focused review, including any existing version in a close language","Four to six interviews with patients, clinicians and spiritual care staff","A documented decision to proceed, explore further or reconsider"],
-   standard:["Census and survey evidence on religiosity and unmet need","Test groups with a literal translation to see what surfaces"],
-   extended:["Scoping review of the evidence","Mapping of participating services","Agreement with the developers on what may be altered locally"]},
-  ex:[["Netherlands","National guideline; test groups with a literal translation in three institutions"],["Brazil","Census and survey evidence of religiosity and unmet need"],["Spain","Scoping review, service mapping and a written function for each component"],["Flanders","Focused review, four to six interviews and a decision to proceed"]]},
+  tier:{light:["Focused review, including any existing version in a close language","Four to six interviews with clinicians and spiritual care staff in your institution","A documented decision to proceed, explore further or reconsider"],
+   standard:["Published evidence of need from local patient samples","Interviews across two or three sites"],
+   extended:["Scoping review of the evidence","Mapping of participating services with each unit's clinical lead","Boundaries agreed with the developers on what may change locally","Test groups with a literal translation to see what surfaces"]},
+  low:["Where published data are scarce, interview community health workers, religious leaders or other trusted local figures","Ask how distress and the sacred are named locally before translating anything (Heim and Kohrt, 2019; Sangraula et al., 2021)"],
+  ex:[["Netherlands","National guideline; test groups with a literal translation in three institutions"],["Brazil","Published evidence of need from a local patient sample (congress abstract)"],["Spain","Scoping review, service mapping and a written function for each component"],["Flanders","Focused review, four to six interviews and a decision to proceed"]]},
  {n:"2",name:"Plan and adapt",sub:"Translate, review and decide on each change",
-  q:"Does a version exist in a close language? Which outlooks are present among your patients, and who can speak for them?",
-  core:["Translate the materials, flagging terms that carry worldview meaning","Have a lived-experience reader, a spiritual care professional and a non-religious reader review the draft","Decide how sacred texts are presented: separate versions, a shared page, or a shared core with options","Adapt the training materials and measures, not only the clinical protocol","Record every change with its function (see the record below)"],
-  tier:{minimal:["AI-assisted draft checked against a close-language version and the English source","Small panel deciding by unanimity, so major objections cannot be outvoted"],
-   standard:["AI-assisted draft with two independent clinical reviews, or a professional translation","Panel of religious leaders, with researchers checking each proposal against SPIRIT's foundations"],
-   extended:["Two forward translations and a blind back-translation","Multi-stakeholder Delphi panel with decision rules fixed in advance"]},
-  ex:[["Netherlands","Professional translation; patient, interfaith and expert working groups"],["Brazil","AI-assisted draft, two psychiatric reviews; seven religious leaders"],["Spain","Two forward translations, back-translation; Delphi panel"],["Flanders","DeepL draft checked against the Dutch version; small panel"]]},
+  q:"Does a version exist in a close language? Which terms carry worldview meaning? Which outlooks are present among your patients, and who can speak for them?",
+  core:["Translate the materials, flagging terms that carry worldview meaning","Have a lived-experience reader, a spiritual care professional or religious reader, and a non-religious reader review the draft","Decide how sacred texts are presented: separate versions, a shared page, or a shared core with options","Subtitle the common training video and translate the competency examination","Record every change with its function (see the record below)"],
+  tier:{light:["Adapt a version in a close language, or a machine-translated draft, with bilingual clinical review","Small panel of five or six deciding by unanimity, so a major objection cannot be outvoted","Sacred texts as a shared core with optional modules"],
+   standard:["Machine-translated draft with two independent clinical reviewers and an adjudicator, or a professional translation","Panel of religious leaders, with researchers checking each proposal against SPIRIT's foundations","Several traditions on one page"],
+   extended:["Two forward translations, reconciliation and a blind back-translation","Modified Delphi with eight to ten members, a rule fixed in advance and a decision log","Participatory working groups with patients and experts by experience","Separate worldview versions of the sacred-text handouts"]},
+  low:["For low literacy, use pictures, read-aloud scripts and spoken examples rather than long texts (Heim and Kohrt, 2019)","Where professional translators are not available, use bilingual community members and test comprehension aloud with a few patients (Wild et al., 2005)"],
+  ex:[["Netherlands","Professional translation; patient, interfaith and expert working groups"],["Brazil","Machine-translated draft, two psychiatric reviews; seven religious leaders"],["Spain","Two forward translations, back-translation; Delphi panel"],["Flanders","Machine-translated draft checked against the Dutch version; small panel"]]},
  {n:"3",name:"Pilot and evaluate",sub:"Test comprehension, acceptability and feasibility",
   q:"How much uncertainty remains after Step 2?",
-  core:["Use the adapted materials with intended patients and facilitators","Record which materials each participant used","Give distress during testing a defined route to support","Revise, and decide whether further evaluation is needed"],
-  tier:{minimal:["One formative cycle (proposed, not yet tested)"],standard:["Two formative cycles with patients and clinicians, with private feedback"],extended:["Repeated test groups, then a qualitative study"]},
-  ex:[["Netherlands","Retested in 2023; two evaluation studies in four institutions"],["Brazil","Pilot with patients and clinicians planned"],["Spain","Two formative cycles planned"],["Flanders","Two formative cycles planned"]]},
+  core:["Use the adapted materials with intended patients and facilitators, including patients with psychotic and obsessive-compulsive presentations","Collect patients' views on private forms","Give distress during testing a defined route to clinical support before the first session","Revise, and decide whether further evaluation is needed"],
+  tier:{light:["Two short formative cycles with four to six patients and four to six facilitators each"],
+   standard:["Pilot with patients and clinicians"],
+   extended:["Two formative cycles across sites, with acceptability ratings and a FRAME log","Repeated test groups, then a qualitative study"]},
+  low:["Pilot with the people who will deliver the group, including trained lay facilitators under supervision (Bolton et al., 2014; Chibanda et al., 2016)","Read feedback forms aloud where literacy is limited, keeping answers private"],
+  ex:[["Netherlands","Retested in 2023; two evaluation studies in four institutions"],["Brazil","Pilot with patients and clinicians planned"],["Spain","Two formative cycles across three hospitals"],["Flanders","Two formative cycles in one institution"]]},
  {n:"4",name:"Implement and maintain",sub:"Deliver at scale with monitoring",
-  q:"What evidence supports delivery at scale, what remains uncertain, and what monitoring would show that re-evaluation is needed?",
-  core:["Train facilitators with the common video and competency examination","Secure a service commitment to continued delivery","Monitor hope, anxiety, sadness and spiritual distress before and after each session","Keep logging local changes, planned or reactive"],
-  tier:{minimal:["Join the common international phase and its shared data collection"],standard:["Join the common phase; plan supervision locally"],extended:["Join the common phase; add structured aftercare and wider team training"]},
-  ex:[["Netherlands","Routine care in three of four institutions"],["Brazil","Multicentre implementation planned"],["Spain and Flanders","Common international phase"]]}
+  q:"What would show that re-evaluation is needed?",
+  core:["Join the common international phase: at least 240 patients and eight clinicians per country, with shared data collection","Prepare clinicians with the subtitled video, the translated examination (80% to pass) and a local preparation document","Complete the clinician checklist after every group","Keep logging local changes, planned or reactive"],
+  tier:{light:["Preparation with the common materials only"],standard:["Add an in-person meeting and weekly check-ins across sites"],extended:["Add several preparation meetings with clinicians"]},
+  low:["Plan regular supervision if non-specialist facilitators deliver the group (Bolton et al., 2014; Chibanda et al., 2016)","Where connectivity is limited, share the training video offline and print the materials"],
+  ex:[["Netherlands","Routine care in three of four institutions"],["Brazil","Multicentre implementation planned, with an in-person meeting and weekly check-ins"],["Spain and Flanders","Common international phase"]]}
 ];
-const TIERCAP={minimal:"A small team, one site, little research time. Proposed, not yet tested.",standard:"A clinical team with some review capacity, as in Brazil.",extended:"A multi-role team across several services, as in Spain."};
+const TIERCAP={light:"Light: one researcher with a small share of time, one site, five or six reviewers mostly within the institution. Stakeholders are consulted (IAP2).",standard:"Standard: a dedicated team of two to four, two or three sites, six to eight reviewers including people outside the institution. Stakeholders are involved (IAP2).",extended:"Extended: a multi-role team with substantial posts, three or more sites, eight to ten reviewers with lived experience and several traditions. Stakeholders collaborate (IAP2)."};
 const FUN=[["Group format for mixed, acute groups","Workable with acute, heterogeneous, mixed-diagnosis groups. Retain; adapt delivery details to local units and staffing."],["Non-proselytising disclaimer","Protects pluralism; conversion is never a treatment goal. Read at the start of every session."],["Two-part session","Part I relates spirituality to symptoms and treatment; Part II applies one or two handouts. Local wording must still allow a patient to say that spirituality plays no role."],["CBT-informed psychoeducation","Links beliefs, practices and emotional experience without a full disorder-specific protocol. Retain as the core therapeutic mechanism."],["Choice of one or two handouts","Lets clinicians respond to the make-up of each group. Retain, as a national core with a site-configurable annex."],["Content of handouts 1 to 3","Beliefs and reframes; coping in treatment; spiritual struggles. Fixed except for translation in the common phase."]];
 const FORM=[["Wording of the central question","Both completed versions reworded it. Test how patients understand the new wording."],["Sacred texts and their arrangement","Separate worldview versions (Netherlands) or several traditions on one page (Brazil). Select texts with leaders of each tradition."],["Practices","Prayer opened to meditation; suggested prayers and music for patients who struggle to find words."],["Amount of material","Material grew in both countries. Watch session length in acute care."],["Support beyond the group","Where chaplaincy is unavailable, contact a leader of the patient's community, only at the patient's request."]];
 const SIG=["A national version changed a structural component","Lower acceptability than in the original evaluations","Less within-session improvement than in the original evaluations","More distress or unwanted experiences","Extension to settings far from those studied, such as low-income countries or adolescent services","Services or funders require clinical outcomes to sustain delivery"];
-const RECS=[["Have people who can speak for the outlooks among your patients read the materials before the test version is fixed","At a minimum a lived-experience reader, a spiritual care professional and a non-religious reader."],["Write down each component's function before changing its wording","Neither completed report linked each change to the function it was meant to preserve."],["Select sacred texts with leaders of each tradition","And agree how materials containing them are handled and disposed of."],["Adapt training materials and measures, not only the clinical protocol","Neither report describes adapting the training video or examination."],["Give facilitators safety guidance","Psychosis with religious content, scrupulosity, eating disorders, spiritual struggles, religious trauma and involuntary admission. Offer outside spiritual support only at the patient's request."],["Record single-site changes, the materials each participant used and any distress","One clinic removed non-Christian texts in a single, barely recorded decision."]];
+const FLOORS=[["Write down what each component is for before changing its words","Function first, wording second (Moore et al., 2021)."],["Let people of every outlook among your patients read the material before it is fixed","At a minimum a person with lived experience, a spiritual care professional or religious reader, and a non-religious reader."],["Record every change, with who proposed it and why","Use the record below (Wiltsey Stirman et al., 2019)."]];
+const RECS=[["Select sacred texts with readers of each tradition","And agree how materials containing them are handled and disposed of."],["Give facilitators safety guidance","Psychosis with religious content, scrupulosity, eating disorders, spiritual struggles, religious trauma and involuntary admission. Offer outside spiritual support only at the patient's request."],["Record single-site changes, the materials each participant used and any distress","One clinic removed non-Christian texts in a single, barely recorded decision."]];
 const EXAMPLE={comp:"Two-part session, Part I: relates spirituality to symptoms and treatment",change:"\"How is your spirituality relevant to your mental health?\" to \"How is your spirituality, religiosity, or faith important to your health?\"",who:"Religious leaders in a focus group",why:"\"Spirituality\" could suggest Spiritism; \"mental health\" suggested severe illness; \"relevant\" hard to understand",read:"Seven religious leaders; two psychiatrists; no patients yet",dec:"Accepted; checked against SPIRIT's foundations",plan:"Planned",date:"Not reported",site:"Brazilian version",sample:true};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("spiritpb:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("spiritpb:"+k,JSON.stringify(v))}catch(e){}}};
-let tier=store.get("tier","standard"),cur=store.get("step",0),ticks=store.get("ticks",{}),log=store.get("log",[EXAMPLE]),sig=store.get("sig",[]),lastDel=null;
+let tier=store.get("tier","standard");if(!["light","standard","extended"].includes(tier))tier="standard";let cur=store.get("step",0),ticks=store.get("ticks",{}),log=store.get("log",[EXAMPLE]),sig=store.get("sig",[]),lastDel=null;
 const svg=$("routesvg"),route=$("route");
 const labels=STEPS.map((s,i)=>{const b=document.createElement("button");b.className="lbl";b.id="st-"+i;b.innerHTML="<b>"+s.n+". "+esc(s.name)+"</b><span></span>";b.onclick=()=>{cur=i;store.set("step",cur);render();$("steps").scrollIntoView({behavior:"smooth"})};route.appendChild(b);return b});
 const term=document.createElement("div");term.className="lbl";term.style.cursor="default";term.innerHTML="<b>Common phase</b><span>All four sites</span>";route.appendChild(term);
@@ -267,6 +323,7 @@ function render(){
  const done=items.filter(([k],j)=>ticks["c"+cur+"-"+k+"-"+j]).length;
  $("s-prog").style.width=(100*done/items.length)+"%";$("s-count").textContent=done+" of "+items.length+" done for this step";
  $("s-q").textContent=" "+s.q;
+ $("s-low").innerHTML=s.low.map(x=>"<li>"+esc(x)+"</li>").join("");
  $("s-ex").innerHTML=s.ex.map(([c,t])=>`<div><dt>${esc(c)}</dt><dd>${esc(t)}</dd></div>`).join("");
  drawRoute();
 }
@@ -286,7 +343,8 @@ $("copy").onclick=async()=>{const rows=[FL.join("\t"),...log.map(r=>F.map(k=>(r[
 $("sg").innerHTML=SIG.map((t,i)=>`<label for="sg${i}"><input type="checkbox" id="sg${i}" ${sig.includes(i)?"checked":""}><span>${esc(t)}</span></label>`).join("");
 function verdict(){const n=sig.length;$("verdict").textContent=n?n+" signal"+(n>1?"s":"")+" ticked: plan a re-evaluation of effectiveness before further scale-up.":"No signals ticked: continue implementation with monitoring.";$("verdict").style.color=n?"var(--coral)":"var(--ink)"}
 $("sg").addEventListener("change",e=>{const i=+e.target.id.slice(2);sig=e.target.checked?[...sig,i]:sig.filter(x=>x!==i);store.set("sig",sig);verdict()});
-$("reclist").innerHTML=RECS.map(([h,p],i)=>`<li><h3>${i+1}. ${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
+const li=(arr)=>arr.map(([h,p],i)=>`<li><h3>${i+1}. ${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
+$("floorlist").innerHTML=li(FLOORS);$("reclist").innerHTML=li(RECS);
 render();renderLog();verdict();
 }
 </script>
