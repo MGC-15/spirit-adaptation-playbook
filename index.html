@@ -4,50 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPIRIT Adaptation Playbook</title>
-<meta name="claude:search" content="An interactive playbook for adapting the SPIRIT spiritually integrated group psychotherapy to a new country with the ADAPT guidance. Users pick a capacity tier (Light, Standard or Extended, each anchored to a recognised methodological scale), follow a route of four ADAPT steps with options and guiding questions, check which components to keep, log each change in a minimum record they can copy as a table, and tick the signals that would reopen evaluation. Styled like a transit line map in deep green and lime.">
+<meta name="claude:search" content="An interactive playbook for adapting the SPIRIT spiritually integrated group psychotherapy to a new country with the ADAPT guidance. Users pick a capacity tier (Light, Standard or Extended, each anchored to a recognised methodological scale), follow a route of four ADAPT steps with options and guiding questions, check which components to keep, log each change in a minimum record they can copy as a table, and tick the signals that would reopen evaluation. Styled like a transit line map, after Adobe Spectrum, in ocean blue, teal, cream and peach.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a practical field guide for adaptation teams, calm and exact
    IDEA a transit line map: the ADAPT steps are stations on one route, the common phase is the terminus
-   PICTURE a bold route line with four stations and a token for the chosen step; tier changes what each station carries
-   COLOUR deep green #00463c first band, white, signal lime #e6f5c8, coral #ff6f59 for re-evaluation signals
-   TYPE Inter Tight 700 for titles, Inter for text
+   STYLE after Adobe Spectrum: white surfaces, quiet borders, rounded cards and pill buttons, Source Sans 3
+   COLOUR ocean blue #0385AB (accent; #036E8D for text and buttons), teal #00AFB9, cream #FDFCDC, peach #FED9B7 for re-evaluation signals
    LAYOUT laptop: title and tier switch over a full-width route, step detail below in two columns; phone: title, route (vertical), controls */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#0f1f1b,#e8efe9);--mut:light-dark(#4a5c57,#a9bbb4);--line:light-dark(#d7e2dd,#24332e);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--panel:light-dark(#f3f8f1,#15201c)}
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#1b1b1b);--ink:light-dark(#222222,#ebebeb);--mut:light-dark(#4b4b4b,#b8b8b8);--line:light-dark(#e1e1e1,#3a3a3a);--field:light-dark(#d5d5d5,#4a4a4a);
+ --accent:#0385AB;--accent-strong:light-dark(#036E8D,#2fb4d6);--on-accent:light-dark(#ffffff,#0b1f26);--teal:#00AFB9;
+ --cream:light-dark(#FDFCDC,#26261e);--peach:light-dark(#FED9B7,#3a2a1d);--peach-line:light-dark(#EBA36C,#a8683a);--warn-ink:light-dark(#9A3412,#ffb38a);
+ --panel:var(--cream);--r:10px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-h2{font-size:clamp(26px,3.2vw,34px);text-wrap:balance}
-h3{font-size:19px}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Adobe Clean",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Source Sans 3","Adobe Clean",sans-serif;letter-spacing:-.005em;line-height:1.2;margin:0}
+h2{font-size:clamp(26px,3vw,32px);font-weight:800;text-wrap:balance}
+h3{font-size:20px;font-weight:700}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 button,input,select,textarea{font:inherit;font-size:16px}
-:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.note{font-size:13px;color:var(--mut)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--green);color:#fff}
+.hero{background:var(--cream);color:var(--ink);border-bottom:1px solid var(--line)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end}
-.hero h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
-.hero p{margin:12px 0 0;max-width:62ch;color:#d9ebe4}
-.tiers{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.tiers button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8fb8ab;background:transparent;color:#fff;cursor:pointer;font-weight:600}
-.tiers button[aria-pressed=true]{background:var(--lime);color:var(--green);border-color:var(--lime)}
-.tiercap{color:#d9ebe4;font-size:14px;margin-top:8px;text-align:right}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;text-wrap:balance}
+.hero p{margin:12px 0 0;max-width:62ch;color:var(--mut);font-size:18px}
+.tiers{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line);float:right}
+.tiers button{min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-weight:700}
+.tiers button:hover{background:var(--line)}
+.tiers button[aria-pressed=true]{background:var(--accent-strong);color:var(--on-accent)}
+.tiercap{color:var(--mut);font-size:15px;margin-top:10px;text-align:right;clear:both;padding-top:8px}
 .route{position:relative;height:250px;margin-top:28px}
 .route svg{position:absolute;inset:0;width:100%;height:100%}
-.route .lbl{position:absolute;transform:translateX(-50%);width:min(19%,200px);text-align:center;color:#fff;cursor:pointer;background:none;border:0;padding:6px;border-radius:8px}
-.route .lbl b{display:block;font-family:"Inter Tight";font-size:17px}
-.route .lbl span{font-size:13px;color:#cfe3da}
-.route .lbl[aria-current=true] b{color:var(--lime)}
-@media(max-width:760px){.hero .top{grid-template-columns:1fr}.tiers,.tiercap{justify-content:flex-start;text-align:left}.route{height:auto}.route svg{display:none}.route .lbl{position:static;transform:none;width:100%;text-align:left;display:block;border-left:4px solid var(--lime);margin:0 0 8px;padding:8px 12px;border-radius:0}}
+.route .lbl{position:absolute;transform:translateX(-50%);width:min(19%,200px);text-align:center;color:var(--ink);cursor:pointer;background:none;border:0;padding:6px;border-radius:8px}
+.route button.lbl:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.route .lbl b{display:block;font-size:18px;font-weight:700}
+.route .lbl span{font-size:14px;color:var(--mut)}
+.route .lbl[aria-current=true] b{color:var(--accent-strong)}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}.tiers{float:none}.tiercap{text-align:left}.route{height:auto}.route svg{display:none}.route .lbl{position:static;transform:none;width:100%;text-align:left;display:block;border-left:4px solid var(--teal);margin:0 0 8px;padding:8px 12px;border-radius:0 8px 8px 0;background:var(--bg)}.route .lbl[aria-current=true]{border-left-color:var(--accent-strong)}}
 </style>
 <header class="band hero">
  <div class="wrap">
@@ -70,22 +76,25 @@ button,input,select,textarea{font:inherit;font-size:16px}
 </header>
 
 <style>
-.step{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px}
-.step h2{margin-bottom:10px}
-.do{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-.do li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.do input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green)}
-.do li.done{opacity:.62}
-.q{border-left:4px solid var(--green);padding:10px 16px;margin:18px 0 0;background:var(--panel)}
-.q b{display:block;font-size:13px;color:var(--mut);font-weight:600}
-.q.low{border-left-color:var(--coral)}
-.q.low ul{margin:6px 0 4px;padding-left:18px}
-.ex h3{margin-bottom:10px}
-.ex dl{margin:0;display:grid;gap:10px}
-.ex dt{font-weight:600}
+.step{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}
+.step h2{margin-bottom:8px}
+.do{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.do li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.do li:hover{border-color:var(--field)}
+.do input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent-strong)}
+.do li.done{opacity:.6}
+.q{border:2px solid var(--accent);border-radius:var(--r);padding:12px 16px;margin:20px 0 0;background:var(--bg)}
+.q b{display:block;font-size:14px;color:var(--accent-strong);font-weight:700}
+.q.low{border-color:var(--peach-line);background:var(--peach)}
+.q.low b{color:var(--warn-ink)}
+.q.low ul{margin:6px 0 4px;padding-left:20px}
+.ex{background:var(--cream);border-radius:16px;padding:24px;align-self:start}
+.ex h3{margin-bottom:12px}
+.ex dl{margin:0;display:grid;gap:12px}
+.ex dt{font-weight:700}
 .ex dd{margin:2px 0 0;color:var(--mut)}
-.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
-.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:16px}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
 @media(max-width:760px){.step{grid-template-columns:1fr}}
 </style>
 <section class="band" id="steps">
@@ -107,14 +116,14 @@ button,input,select,textarea{font:inherit;font-size:16px}
 </section>
 
 <style>
-.keep{background:var(--panel);border-block:1px solid var(--line)}
-.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.keep{background:var(--cream);border-block:1px solid var(--line)}
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:24px}
 .comp{display:grid;gap:8px}
-.comp details{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px}
-.comp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600}
-.comp summary::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
-.comp .form summary::before{background:var(--coral)}
-.comp p{margin:0 0 12px;color:var(--mut)}
+.comp details{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:0 16px}
+.comp summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:12px;font-weight:700}
+.comp summary::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.comp.form summary::before{background:var(--peach-line)}
+.comp p{margin:0 0 14px;color:var(--mut)}
 @media(max-width:760px){.kg{grid-template-columns:1fr}}
 </style>
 <section class="band keep" id="keep">
@@ -129,20 +138,25 @@ button,input,select,textarea{font:inherit;font-size:16px}
 </section>
 
 <style>
-.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;margin-top:20px}
-form.rec{display:grid;gap:12px}
-.rec label{display:grid;gap:4px;font-weight:600;font-size:15px}
-.rec input,.rec select,.rec textarea{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%}
-.rec textarea{min-height:64px;resize:vertical}
+.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;margin-top:24px}
+form.rec{display:grid;gap:14px}
+.rec label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--mut)}
+.rec input,.rec select,.rec textarea{border:2px solid var(--field);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);width:100%;font-weight:400}
+.rec input:hover,.rec select:hover,.rec textarea:hover{border-color:var(--mut)}
+.rec input:focus,.rec select:focus,.rec textarea:focus{border-color:var(--accent);outline:none}
+.rec textarea{min-height:68px;resize:vertical}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--green);background:var(--green);color:#fff;font-weight:600;cursor:pointer}
-.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
-.entries{display:grid;gap:10px;align-content:start}
-.entry{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.entry h4{margin:0 0 4px;font-size:16px}
-.entry p{margin:0;font-size:14px;color:var(--mut)}
-.entry .x{float:right;border:0;background:none;color:var(--mut);cursor:pointer;min-height:32px;font-size:14px}
-.status{font-size:14px;color:var(--green);min-height:22px}
+.btn{min-height:44px;padding:8px 22px;border-radius:999px;border:2px solid var(--accent-strong);background:var(--accent-strong);color:var(--on-accent);font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--field)}
+.btn.alt:hover{background:var(--line);filter:none}
+.entries{display:grid;gap:8px;align-content:start}
+.entry{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--bg)}
+.entry h4{margin:0 0 4px;font-size:17px}
+.entry p{margin:0;font-size:15px;color:var(--mut)}
+.entry .x{float:right;border:0;background:none;color:var(--accent-strong);cursor:pointer;min-height:32px;font-size:15px;font-weight:600;border-radius:999px;padding:0 10px}
+.entry .x:hover{background:var(--line)}
+.status{font-size:15px;color:var(--accent-strong);min-height:22px;font-weight:600}
 @media(max-width:760px){.log{grid-template-columns:1fr}}
 </style>
 <section class="band" id="record">
@@ -172,12 +186,11 @@ form.rec{display:grid;gap:12px}
 </section>
 
 <style>
-:root{--sigbg:light-dark(#fff1ee,#2a1410)}
-.sig{background:var(--sigbg);color:var(--ink);border-top:6px solid var(--coral)}
-.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:18px}
-.sg label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:14px;border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);border-radius:10px;background:var(--bg);cursor:pointer}
-.sg input{width:22px;height:22px;accent-color:var(--coral)}
-.verdict{margin-top:16px;font-weight:600;font-size:18px}
+.sig{background:var(--peach);color:var(--ink)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:20px}
+.sg label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:14px 16px;border:1px solid var(--peach-line);border-radius:var(--r);background:var(--bg);cursor:pointer}
+.sg input{width:20px;height:20px;accent-color:var(--warn-ink)}
+.verdict{margin-top:18px;font-weight:700;font-size:19px}
 </style>
 <section class="band sig" id="signals">
  <div class="wrap">
@@ -189,10 +202,11 @@ form.rec{display:grid;gap:12px}
 </section>
 
 <style>
-.recs{counter-reset:r;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:14px}
-.recs li{border-top:3px solid var(--green);padding-top:10px}
-.recs li p{margin:4px 0 0;font-size:14px;color:var(--mut)}
-footer{border-top:1px solid var(--line)}
+.recs{counter-reset:r;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:12px}
+.recs li{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--r);padding:16px 18px;background:var(--bg)}
+.recs li h3{font-size:18px}
+.recs li p{margin:6px 0 0;font-size:15px;color:var(--mut)}
+footer{border-top:1px solid var(--line);background:var(--cream)}
 </style>
 <section class="band" id="recs">
  <div class="wrap">
@@ -203,11 +217,13 @@ footer{border-top:1px solid var(--line)}
  </div>
 </section>
 <style>
-.anch table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
-.anch th,.anch td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-.anch th{font-family:"Inter Tight";font-size:15px}
+.anch table{width:100%;border-collapse:separate;border-spacing:0;margin-top:20px;font-size:15px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.anch th,.anch td{border-bottom:1px solid var(--line);padding:12px 12px;text-align:left;vertical-align:top}
+.anch tbody tr:last-child td{border-bottom:0}
+.anch th{font-size:14px;font-weight:700;color:var(--mut);background:var(--cream)}
+.anch td:first-child{font-weight:600}
 .anch .scroll{overflow-x:auto}
-.refs{font-size:13px;color:var(--mut);padding-left:18px}
+.refs{font-size:14px;color:var(--mut);padding-left:20px}
 .refs li{margin-bottom:6px}
 </style>
 <section class="band anch" id="anchors">
@@ -304,10 +320,10 @@ const term=document.createElement("div");term.className="lbl";term.style.cursor=
 function drawRoute(){
  const W=route.clientWidth,H=route.clientHeight;if(!W||getComputedStyle(svg).display==="none")return;
  const y=H*0.36,xs=[0.1,0.31,0.52,0.73,0.92].map(f=>f*W);
- let s=`<line x1="${xs[0]-30}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="#e6f5c8" stroke-width="12" stroke-linecap="round"/>`;
- s+=`<line x1="${xs[3]}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="#00463c" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
- xs.forEach((x,i)=>{const on=i===cur,last=i===4;s+=`<circle cx="${x}" cy="${y}" r="${on?22:15}" fill="${last?'#ff6f59':'#00463c'}" stroke="#e6f5c8" stroke-width="6"/>`;if(!last)s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="${on?17:14}" fill="#fff">${i+1}</text>`});
- const tx=xs[cur];s+=`<path d="M${tx-10} ${y-44} h20 l-10 14z" fill="#ff6f59"/>`;
+ let s=`<line x1="${xs[0]-30}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="#00AFB9" stroke-width="10" stroke-linecap="round"/>`;
+ s+=`<line x1="${xs[3]}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="#FDFCDC" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+ xs.forEach((x,i)=>{const on=i===cur,last=i===4;s+=`<circle cx="${x}" cy="${y}" r="${on?22:15}" fill="${last?'#FED9B7':on?'#036E8D':'#ffffff'}" stroke="${last?'#EBA36C':'#036E8D'}" stroke-width="4"/>`;if(!last)s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="${on?18:15}" fill="${on?'#ffffff':'#036E8D'}">${i+1}</text>`});
+ const tx=xs[cur];s+=`<path d="M${tx-10} ${y-44} h20 l-10 14z" fill="#036E8D"/>`;
  svg.innerHTML=s;
  [...labels,term].forEach((l,i)=>{l.style.left=xs[i]+"px";l.style.top=(y+30)+"px"});
 }
@@ -341,7 +357,7 @@ $("undo").onclick=()=>{if(lastDel){log.splice(lastDel[0],0,lastDel[1]);lastDel=n
 $("rec").addEventListener("submit",e=>{e.preventDefault();const r={};F.forEach(k=>r[k]=$("f-"+k).value.trim());log.push(r);renderLog();e.target.reset();$("status").textContent="Change added to the log."});
 $("copy").onclick=async()=>{const rows=[FL.join("\t"),...log.map(r=>F.map(k=>(r[k]||"").replace(/\s+/g," ")).join("\t"))].join("\n");try{await navigator.clipboard.writeText(rows);$("status").textContent="Copied "+log.length+" entries. Paste into a spreadsheet."}catch(err){$("status").textContent="Copy was blocked by the browser; select the entries and copy them by hand."}};
 $("sg").innerHTML=SIG.map((t,i)=>`<label for="sg${i}"><input type="checkbox" id="sg${i}" ${sig.includes(i)?"checked":""}><span>${esc(t)}</span></label>`).join("");
-function verdict(){const n=sig.length;$("verdict").textContent=n?n+" signal"+(n>1?"s":"")+" ticked: plan a re-evaluation of effectiveness before further scale-up.":"No signals ticked: continue implementation with monitoring.";$("verdict").style.color=n?"var(--coral)":"var(--ink)"}
+function verdict(){const n=sig.length;$("verdict").textContent=n?n+" signal"+(n>1?"s":"")+" ticked: plan a re-evaluation of effectiveness before further scale-up.":"No signals ticked: continue implementation with monitoring.";$("verdict").style.color=n?"var(--warn-ink)":"var(--ink)"}
 $("sg").addEventListener("change",e=>{const i=+e.target.id.slice(2);sig=e.target.checked?[...sig,i]:sig.filter(x=>x!==i);store.set("sig",sig);verdict()});
 const li=(arr)=>arr.map(([h,p],i)=>`<li><h3>${i+1}. ${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
 $("floorlist").innerHTML=li(FLOORS);$("reclist").innerHTML=li(RECS);
